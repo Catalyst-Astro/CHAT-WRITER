@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Export Clean",
+  "description": "Export chats from chatgpt.com and chat.com to clean DOCX and PDF files.",
+  "version": "0.1.0",
+  "permissions": ["storage", "downloads"],
+  "host_permissions": ["https://chatgpt.com/*", "https://chat.com/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.com/*"],
+      "css": ["src/content.css"],
+      "js": ["src/normalize.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options.html",
+  "action": {
+    "default_title": "Chat Export Clean"
+  }
+}

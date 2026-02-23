@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat Export Clean - Options</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Chat Export Clean</h1>
+        <p>Configuracion local para exportar PDF y DOCX sin servicios externos.</p>
+      </header>
+
+      <form id="options-form" novalidate>
+        <label class="field">
+          <span>Font size (pt)</span>
+          <input id="font-size" type="number" min="8" max="28" step="1" />
+        </label>
+
+        <label class="field">
+          <span>Margins (inches)</span>
+          <input id="margin-inches" type="number" min="0.5" max="2" step="0.1" />
+        </label>
+
+        <label class="field">
+          <span>PDF page size</span>
+          <select id="page-size">
+            <option value="letter">Letter</option>
+            <option value="a4">A4</option>
+          </select>
+        </label>
+
+        <label class="field checkbox">
+          <input id="include-speakers" type="checkbox" />
+          <span>Include speaker labels (Usuario / Asistente)</span>
+        </label>
+
+        <label class="field">
+          <span>Title mode</span>
+          <select id="title-mode">
+            <option value="none">None (clean)</option>
+            <option value="minimal">Minimal</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Code font mode</span>
+          <select id="code-font-mode">
+            <option value="mono">Mono (Courier New)</option>
+            <option value="times">Times</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Code block style (PDF)</span>
+          <select id="code-block-style">
+            <option value="indent">Indent</option>
+            <option value="box">Simple box</option>
+          </select>
+        </label>
+
+        <label class="field checkbox">
+          <input id="embed-times-ttf" type="checkbox" />
+          <span>Strict PDF mode: embed user-provided TTF</span>
+        </label>
+
+        <label class="field">
+          <span>Upload TTF for strict PDF (stored in local storage)</span>
+          <input id="pdf-ttf-file" type="file" accept=".ttf,font/ttf" />
+          <small id="ttf-file-name">No TTF selected</small>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Save options</button>
+          <button type="button" id="reset-defaults">Reset defaults</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+
+    <script src="./options.js"></script>
+  </body>
+</html>
